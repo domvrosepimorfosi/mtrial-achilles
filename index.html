@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Η Δίκη του Αχιλλέα – Ιλιάδα</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card-bg: #ffffff;
+      --accent: #004d7a;
+      --accent-soft: #e1f0ff;
+      --accent-alt: #ffb300;
+      --text-main: #143149;
+      --text-muted: #5b6a7d;
+      --border: #d0d7e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #e0ebff 0, #f5f7ff 40%, #edf2ff 100%);
+      color: var(--text-main);
+    }
+
+    header {
+      padding: 1.1rem 1rem 0.4rem;
+      text-align: center;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      height: 52px;
+      width: auto;
+    }
+
+    header h1 {
+      margin: 0.15rem 0;
+      font-size: 1.7rem;
+      color: var(--accent);
+    }
+
+    header p {
+      margin: 0.1rem 0 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0.5rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c5d3ec;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto 1.6rem;
+      padding: 0 1rem 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem 1.2rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    h3 {
+      margin-top: 0.8rem;
+      font-size: 1.05rem;
+    }
+
+    p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      text-align: justify;
+      margin: 0.25rem 0;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.2rem 0 0.6rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .highlight-box {
+      background: #fff8e1;
+      border-left: 4px solid var(--accent-alt);
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      margin: 0.6rem 0;
+      font-size: 0.92rem;
+    }
+
+    .info-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      margin: 0.6rem 0;
+      font-size: 0.92rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 1rem;
+      font-size: 0.93rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button.secondary {
+      background: #e3f2fd;
+      color: var(--text-main);
+    }
+
+    button.small {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(0, 77, 122, 0.25);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 70px;
+    }
+
+    .small-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .scene-card,
+    .case-card {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.75rem;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      font-size: 0.9rem;
+    }
+
+    .scene-tag,
+    .case-tag {
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .argument-grid,
+    .role-grid,
+    .witness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .argument-box,
+    .role-box {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.75rem;
+      background: #f8fbff;
+      font-size: 0.9rem;
+    }
+
+    .role-box.prosecution {
+      border-color: #ffcdd2;
+      background: #ffebee;
+    }
+
+    .role-box.defense {
+      border-color: #c5e1a5;
+      background: #f1f8e9;
+    }
+
+    .role-box.judges {
+      border-color: #b3e5fc;
+      background: #e1f5fe;
+    }
+
+    .argument-box.prosecution {
+      border-color: #ef9a9a;
+      background: #ffebee;
+    }
+
+    .argument-box.defense {
+      border-color: #a5d6a7;
+      background: #e8f5e9;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .badge.prosecution {
+      background: #ffcdd2;
+      color: #b71c1c;
+    }
+
+    .badge.defense {
+      background: #c8e6c9;
+      color: #1b5e20;
+    }
+
+    .badge.judges {
+      background: #b3e5fc;
+      color: #01579b;
+    }
+
+    .argument-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .argument-item textarea {
+      min-height: 50px;
+    }
+
+    .witness-grid {
+      margin-top: 0.6rem;
+    }
+
+    .witness-card {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.75rem;
+      background: #fafbff;
+      font-size: 0.9rem;
+    }
+
+    .witness-tag {
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: #ede7f6;
+      color: #4527a0;
+      margin-bottom: 0.2rem;
+    }
+
+    .witness-card h3 {
+      margin: 0.25rem 0 0.15rem;
+      font-size: 0.98rem;
+    }
+
+    .phrase-bank {
+      margin-top: 0.7rem;
+      border-radius: 12px;
+      border: 1px dashed #b0bec5;
+      padding: 0.7rem 0.8rem;
+      background: #fafbff;
+      font-size: 0.9rem;
+    }
+
+    .phrase-bank h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .phrase-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .phrase-btn {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+      border: 1px solid #cfd8dc;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      color: var(--text-main);
+    }
+
+    .phrase-btn:hover {
+      background: #e3f2fd;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    .inline-inputs input[type="number"] {
+      width: 70px;
+    }
+
+    .timer-display {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0.4rem 0 0.4rem;
+    }
+
+    .timer-display span {
+      display: inline-block;
+      min-width: 2ch;
+    }
+
+    .rubric-block {
+      margin-top: 0.8rem;
+      border-radius: 14px;
+      border: 1px solid #c5cae9;
+      padding: 0.8rem 0.9rem 0.9rem;
+      background: radial-gradient(circle at top.left,#e8eaf6 0,#f9fbff 40%,#ffffff 100%);
+    }
+
+    .rubric-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .rubric-title-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .rubric-title-main strong {
+      font-size: 0.98rem;
+    }
+
+    .rubric-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .rubric-badge {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #fff3e0;
+      color: #ef6c00;
+      font-weight: 600;
+    }
+
+    .rubric-table {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      background: #f5f7ff;
+      padding: 0.45rem 0.55rem 0.55rem;
+    }
+
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 2.4fr 0.9fr 0.9fr;
+      gap: 0.35rem 0.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.18rem 0;
+    }
+
+    .rubric-row.header {
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #c5cae9;
+      margin-bottom: 0.2rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .rubric-row:not(.header) {
+      border-bottom: 1px dashed #d7ddeb;
+    }
+
+    .rubric-row:not(.header):last-child {
+      border-bottom: none;
+    }
+
+    .rubric-label {
+      font-size: 0.88rem;
+      color: #283593;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .rubric-col-label {
+      font-size: 0.86rem;
+      color: #5f5b70;
+      text-align: center;
+    }
+
+    .rubric-table input[type="number"] {
+      width: 56px;
+      margin: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .rubric-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .trial-results-text {
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: #283593;
+      text-align: justify;
+    }
+
+    .trial-progress {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #283593;
+    }
+
+    .trial-track {
+      margin-top: 0.25rem;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #d7ddeb;
+      overflow: hidden;
+    }
+
+    .trial-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      background: linear-gradient(90deg,#004d7a,#00a6c1);
+      transition: width 0.3s ease;
+    }
+
+    .trial-progress-label {
+      margin-top: 0.2rem;
+      font-size: 0.84rem;
+      color: #5f5b70;
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .vote-box {
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      background: #f5f7ff;
+      border: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.7rem 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    #print-summary {
+      display: none;
+      padding: 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    #print-summary h2 {
+      font-size: 1.1rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    #print-summary h3 {
+      font-size: 1.0rem;
+      margin-top: 0.7rem;
+      margin-bottom: 0.2rem;
+    }
+
+    #print-summary p {
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    #print-summary ul,
+    #print-summary ol {
+      padding-left: 1.2rem;
+    }
+
+    .no-print {}
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1rem 0.9rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <h1>Η Δίκη του Αχιλλέα</h1>
+  </div>
+  <p>Μπορεί ένας ομηρικός ήρωας να κριθεί «ένοχος»; Μια δίκη με αφετηρία την Ιλιάδα.</p>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Ο Αχιλλέας στο εδώλιο</h2>
+    <p>
+      Στην <strong>Ιλιάδα</strong> ο Αχιλλέας θυμώνει με τον Αγαμέμνονα, φεύγει από τη μάχη
+      και οι Αχαιοί μένουν χωρίς τον πιο δυνατό τους πολεμιστή. Αργότερα ο φίλος του,
+      ο Πάτροκλος, σκοτώνεται πολεμώντας στη θέση του.
+    </p>
+    <p>
+      Στη δραστηριότητα αυτή φανταζόμαστε ότι ο Αχιλλέας στέκεται μπροστά σε ένα
+      «δικαστήριο» μαθητών/τριών.
+    </p>
+
+    <div class="highlight-box">
+      <strong>Κεντρικό ερώτημα της δίκης:</strong><br>
+      <em>Είναι ο Αχιλλέας ένοχος γιατί έβαλε τον στρατό σε κίνδυνο και ευθύνεται
+      για τον θάνατο του Πάτροκλου; Ή είναι δικαιολογημένος, γιατί προσβλήθηκε
+      βαριά η τιμή του και αδικήθηκε από τον Αγαμέμνονα;</em>
+    </div>
+
+    <p class="muted">
+      Θα οργανωθούμε σε:
+    </p>
+    <ul>
+      <li><strong>Ομάδα Κατηγορίας</strong> – προσπαθεί να αποδείξει ότι ο Αχιλλέας είναι ένοχος.</li>
+      <li><strong>Ομάδα Υπεράσπισης</strong> – προσπαθεί να τον υπερασπιστεί και να δείξει ελαφρυντικά.</li>
+      <li><strong>Κριτές / Ένορκοι</strong> – ακούν, σημειώνουν, βαθμολογούν με ρουμπρίκα και βγάζουν την ετυμηγορία.</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>Στόχος</strong>: Να μάθουμε να διαβάζουμε προσεκτικά την Ιλιάδα, να
+      ξεχωρίζουμε στοιχεία υπέρ και κατά ενός ήρωα και να παρουσιάζουμε
+      <strong>δομημένα επιχειρήματα</strong> με σεβασμό.
+    </div>
+
+    <div class="btn-row no-print">
+      <span></span>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Ρόλοι & ομάδες -->
+  <section class="card step">
+    <h2>Βήμα 2: Κατανομή ομάδων &amp; ρόλων</h2>
+    <p>
+      Πριν ξεκινήσει η προετοιμασία, αποφασίζουμε ποιοι/ποιες θα είναι στην
+      Κατηγορία, στην Υπεράσπιση και στους Κριτές. Οι μάρτυρες επιλέγονται μέσα
+      από τις δύο βασικές ομάδες, ώστε ο χρόνος προετοιμασίας να είναι δίκαιος.
+    </p>
+
+    <div class="role-grid">
+      <div class="role-box prosecution">
+        <div class="badge prosecution">Ομάδα Κατηγορίας</div>
+        <p class="muted">
+          Προσπαθεί να αποδείξει ότι ο Αχιλλέας είναι ένοχος για: αποχώρηση από τη μάχη,
+          κίνδυνο για τον στρατό, ευθύνη για τον θάνατο του Πάτροκλου κτλ.
+        </p>
+        <label class="small-label">Μέλη ομάδας (ονόματα):</label>
+        <textarea placeholder="Γράψτε εδώ τα ονόματα της Ομάδας Κατηγορίας."></textarea>
+        <label class="small-label">Ρόλοι (κύριος/α κατήγορος, βοηθοί, μάρτυρες):</label>
+        <textarea placeholder="Π.χ. 1-2 για την κύρια αγόρευση, 1 για ερωτήσεις στους μάρτυρες, 2-3 ως μάρτυρες."></textarea>
+      </div>
+
+      <div class="role-box defense">
+        <div class="badge defense">Ομάδα Υπεράσπισης</div>
+        <p class="muted">
+          Προσπαθεί να δείξει ότι ο Αχιλλέας είχε λόγους να θυμώσει, ότι η τιμή του
+          προσβλήθηκε και ότι δεν ευθύνεται μόνο εκείνος για τις απώλειες.
+        </p>
+        <label class="small-label">Μέλη ομάδας (ονόματα):</label>
+        <textarea placeholder="Γράψτε εδώ τα ονόματα της Ομάδας Υπεράσπισης."></textarea>
+        <label class="small-label">Ρόλοι (κύριος/α συνήγορος, βοηθοί, μάρτυρες):</label>
+        <textarea placeholder="Π.χ. 1-2 για την κύρια αγόρευση, 1 για ερωτήσεις στους μάρτυρες, 2-3 ως μάρτυρες."></textarea>
+      </div>
+
+      <div class="role-box judges">
+        <div class="badge judges">Κριτές / Ένορκοι</div>
+        <p class="muted">
+          Δεν ανήκουν σε καμία πλευρά. Χρησιμοποιούν τη ρουμπρίκα, σημειώνουν τα
+          επιχειρήματα, κρατούν χρόνο και στο τέλος ανακοινώνουν την ετυμηγορία.
+        </p>
+        <label class="small-label">Μέλη ομάδας (ονόματα):</label>
+        <textarea placeholder="Γράψτε εδώ τα ονόματα των κριτών / ενόρκων."></textarea>
+        <label class="small-label">Ρόλοι κριτών:</label>
+        <textarea placeholder="Π.χ. 1 κρατάει χρόνο, 1-2 συμπληρώνουν ρουμπρίκα, 1 διαβάζει την απόφαση."></textarea>
+      </div>
+    </div>
+
+    <h3>Μάρτυρες (ρόλοι μαθητών/τριών)</h3>
+    <p class="muted">
+      Οι μάρτυρες μπορούν να είναι πρόσωπα από την Ιλιάδα (Αγαμέμνονας, Πάτροκλος,
+      Φοίνικας, Αίας, απλός Αχαιός στρατιώτης κ.ά.) και να «μιλούν» με βάση τα
+      αποσπάσματα του κειμένου.
+    </p>
+
+    <div class="grid-2">
+      <div class="case-card">
+        <span class="case-tag">Μάρτυρες Κατηγορίας</span>
+        <label class="small-label">Ποιοι ρόλοι / μαθητές θα κληθούν από την Κατηγορία;</label>
+        <textarea placeholder="Π.χ. Αίας, Αγαμέμνονας, Αχαιός στρατιώτης..."></textarea>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Μάρτυρες Υπεράσπισης</span>
+        <label class="small-label">Ποιοι ρόλοι / μαθητές θα κληθούν από την Υπεράσπιση;</label>
+        <textarea placeholder="Π.χ. Φοίνικας, Θέτιδα, Αχαιός που θαυμάζει τον Αχιλλέα..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Κατηγορητήριο, υπεράσπιση, μάρτυρες -->
+  <section class="card step">
+    <h2>Βήμα 3: Κατηγορητήριο, υπεράσπιση &amp; μάρτυρες</h2>
+    <p>
+      Σε αυτό το βήμα διατυπώνουμε καθαρά <strong>τι κατηγορούμε</strong> τον Αχιλλέα
+      ότι έκανε λάθος και ποια είναι η <strong>βασική γραμμή υπεράσπισης</strong>.
+      Στη συνέχεια οργανώνουμε τους μάρτυρες και τα αποσπάσματα από την Ιλιάδα.
+    </p>
+
+    <div class="grid-2">
+      <div class="case-card">
+        <span class="case-tag">Κατηγορητήριο</span>
+        <p class="muted">
+          Η Ομάδα Κατηγορίας γράφει με απλές προτάσεις <strong>για ποια πράγματα</strong>
+          θεωρεί τον Αχιλλέα ένοχο.
+        </p>
+        <textarea id="indictment-text" placeholder="Π.χ. Αποχώρηση από τη μάχη, έκθεση του στρατού σε κίνδυνο, ευθύνη για τον θάνατο του Πάτροκλου..."></textarea>
+      </div>
+
+      <div class="case-card">
+        <span class="case-tag">Βασική γραμμή υπεράσπισης</span>
+        <p class="muted">
+          Η Ομάδα Υπεράσπισης γράφει τι θέλει κυρίως να δείξει υπέρ του Αχιλλέα.
+        </p>
+        <textarea id="defense-strategy" placeholder="Π.χ. Βαθιά προσβολή της τιμής του, άδικη συμπεριφορά Αγαμέμνονα, ευθύνη και άλλων προσώπων ή θεών..."></textarea>
+      </div>
+    </div>
+
+    <h3>Μάρτυρες και αποσπάσματα από την Ιλιάδα</h3>
+    <p class="muted">
+      Κάθε ομάδα σημειώνει για κάθε μάρτυρα: απόσπασμα ή γεγονός από την Ιλιάδα
+      και τι δείχνει αυτό για τον Αχιλλέα. Οι κριτές μπορούν να βλέπουν και τις δύο πλευρές.
+    </p>
+
+    <div class="witness-grid">
+      <div class="witness-card">
+        <div class="witness-tag">Μάρτυρας 1</div>
+        <h3>Αγαμέμνονας</h3>
+        <label class="small-label">Πλευρά που τον καλεί (Κατηγορία ή Υπεράσπιση):</label>
+        <input type="text" class="witness-side" placeholder="Π.χ. Κατηγορία">
+        <label class="small-label">Απόσπασμα / γεγονός από την Ιλιάδα:</label>
+        <textarea class="witness-evidence" placeholder="Π.χ. Ραψωδία Α – του παίρνει τη Βρισηίδα μπροστά σε όλους."></textarea>
+        <label class="small-label">Τι δείχνει για τον Αχιλλέα;</label>
+        <textarea class="witness-comment" placeholder="Π.χ. Πόσο τον προσβάλλει, πώς αντιδρά ο Αχιλλέας κτλ."></textarea>
+      </div>
+
+      <div class="witness-card">
+        <div class="witness-tag">Μάρτυρας 2</div>
+        <h3>Πάτροκλος</h3>
+        <label class="small-label">Πλευρά που τον καλεί (Κατηγορία ή Υπεράσπιση):</label>
+        <input type="text" class="witness-side" placeholder="Π.χ. Και οι δύο, για διαφορετικούς λόγους">
+        <label class="small-label">Απόσπασμα / γεγονός από την Ιλιάδα:</label>
+        <textarea class="witness-evidence" placeholder="Π.χ. Ραψωδία Π – μπαίνει στη μάχη με την πανοπλία του Αχιλλέα και σκοτώνεται."></textarea>
+        <label class="small-label">Τι δείχνει για τον Αχιλλέα;</label>
+        <textarea class="witness-comment" placeholder="Π.χ. Αν φταίει η μῆνις του Αχιλλέα για τον θάνατό του."></textarea>
+      </div>
+
+      <div class="witness-card">
+        <div class="witness-tag">Μάρτυρας 3</div>
+        <h3>Φοίνικας ή Αίας</h3>
+        <label class="small-label">Πλευρά που τον καλεί (Κατηγορία ή Υπεράσπιση):</label>
+        <input type="text" class="witness-side" placeholder="Π.χ. Υπεράσπιση">
+        <label class="small-label">Απόσπασμα / γεγονός από την Ιλιάδα:</label>
+        <textarea class="witness-evidence" placeholder="Π.χ. Ραψωδία Ι – η πρεσβεία στον Αχιλλέα."></textarea>
+        <label class="small-label">Τι δείχνει για τον Αχιλλέα;</label>
+        <textarea class="witness-comment" placeholder="Π.χ. Τι συμβουλεύει τον Αχιλλέα, πώς φαίνεται η τιμή του ή η σκληρότητά του."></textarea>
+      </div>
+
+      <div class="witness-card">
+        <div class="witness-tag">Μάρτυρας 4</div>
+        <h3>Απλός Αχαιός στρατιώτης (ρόλος μαθητή)</h3>
+        <label class="small-label">Πλευρά που τον καλεί (Κατηγορία ή Υπεράσπιση):</label>
+        <input type="text" class="witness-side" placeholder="Π.χ. Κατηγορία">
+        <label class="small-label">Απόσπασμα / γεγονός από την Ιλιάδα:</label>
+        <textarea class="witness-evidence" placeholder="Π.χ. Ραψωδίες Κ–Ν – δυσκολίες του στρατού χωρίς τον Αχιλλέα."></textarea>
+        <label class="small-label">Τι δείχνει για τον Αχιλλέα;</label>
+        <textarea class="witness-comment" placeholder="Π.χ. Πώς νιώθουν οι απλοί στρατιώτες, αν τον θεωρούν υπεύθυνο ή όχι."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Επιχειρήματα Κατηγορίας & Υπεράσπισης -->
+  <section class="card step">
+    <h2>Βήμα 4: Επιχειρήματα Κατηγορίας &amp; Υπεράσπισης</h2>
+    <p>
+      Τώρα οι δύο ομάδες οργανώνουν τα κύρια επιχειρήματά τους. Δεν χρειάζεται
+      να γράψουν λόγο ολόκληρο, αλλά <strong>καθαρές, σύντομες ιδέες</strong> που θα
+      χρησιμοποιήσουν στη δίκη.
+    </p>
+
+    <div class="argument-grid">
+      <div class="argument-box prosecution">
+        <div class="badge prosecution">Ομάδα Κατηγορίας</div>
+        <p class="muted">
+          Προσπαθεί να δείξει ότι ο Αχιλλέας με τη στάση του έθεσε τον στρατό
+          σε κίνδυνο και φέρει ευθύνη για τον θάνατο του Πάτροκλου.
+        </p>
+        <label class="small-label">Κύρια επιχειρήματα (2–4 σύντομες φράσεις):</label>
+        <div class="argument-list" data-side="prosecution" id="pros-arg-list">
+          <div class="argument-item">
+            <label class="small-label">Επιχείρημα 1:</label>
+            <textarea placeholder="Σύντομη φράση-επιχείρημα της Κατηγορίας."></textarea>
+          </div>
+          <div class="argument-item">
+            <label class="small-label">Επιχείρημα 2:</label>
+            <textarea placeholder="Άλλη μία ιδέα που θα χρησιμοποιηθεί στην αγόρευση."></textarea>
+          </div>
+        </div>
+        <button class="small secondary no-print" type="button" onclick="addArgument('prosecution')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+
+      <div class="argument-box defense">
+        <div class="badge defense">Ομάδα Υπεράσπισης</div>
+        <p class="muted">
+          Προσπαθεί να αναδείξει τα ελαφρυντικά του Αχιλλέα, τη συμπεριφορά του
+          Αγαμέμνονα, τη βούληση των θεών και την αξία της τιμής.
+        </p>
+        <label class="small-label">Κύρια επιχειρήματα (2–4 σύντομες φράσεις):</label>
+        <div class="argument-list" data-side="defense" id="def-arg-list">
+          <div class="argument-item">
+            <label class="small-label">Επιχείρημα 1:</label>
+            <textarea placeholder="Σύντομη φράση-επιχείρημα της Υπεράσπισης."></textarea>
+          </div>
+          <div class="argument-item">
+            <label class="small-label">Επιχείρημα 2:</label>
+            <textarea placeholder="Άλλη μία ιδέα που θα χρησιμοποιηθεί στην αγόρευση."></textarea>
+          </div>
+        </div>
+        <button class="small secondary no-print" type="button" onclick="addArgument('defense')">➕ Προσθήκη επιχειρήματος</button>
+      </div>
+    </div>
+
+    <div class="phrase-bank">
+      <h3>Τράπεζα φράσεων για τη δίκη</h3>
+      <p class="muted">
+        Κάνε κλικ σε μια φράση για να μπει στο κείμενο όπου γράφεις αυτή τη στιγμή.
+      </p>
+      <div class="phrase-buttons">
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Η Κατηγορία υποστηρίζει ότι ')">Η Κατηγορία υποστηρίζει ότι…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Η Υπεράσπιση ισχυρίζεται πως ')">Η Υπεράσπιση ισχυρίζεται πως…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Με βάση την Ιλιάδα, βλέπουμε ότι ')">Με βάση την Ιλιάδα, βλέπουμε ότι…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Το συγκεκριμένο απόσπασμα δείχνει πως ')">Το συγκεκριμένο απόσπασμα δείχνει πως…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Καλούμε τον/την μάρτυρα ')">Καλούμε τον/την μάρτυρα…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Το δικαστήριο οφείλει να λάβει υπόψη του ότι ')">Το δικαστήριο οφείλει να λάβει υπόψη του ότι…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Σε απάντηση στο επιχείρημα της αντίπαλης πλευράς, τονίζουμε ότι ')">Σε απάντηση στο επιχείρημα της αντίπαλης πλευράς, τονίζουμε ότι…</button>
+        <button type="button" class="phrase-btn" onclick="insertPhrase('Συμπερασματικά, ζητάμε από το δικαστήριο να ')">Συμπερασματικά, ζητάμε από το δικαστήριο να…</button>
+      </div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printCaseNotes()">🖨️ Αποθήκευση / Εκτύπωση σημειώσεων δίκης σε καθαρό PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Η Δίκη: χρονόμετρο & ρουμπρίκα -->
+  <section class="card step">
+    <h2>Βήμα 5: Η Δίκη – Αγόρευση, μάρτυρες &amp; ρουμπρίκα κριτών</h2>
+    <p>
+      Ξεκινά η δίκη: η Κατηγορία και η Υπεράσπιση παρουσιάζουν τα επιχειρήματά τους,
+      καλούν μάρτυρες και απαντούν στις ερωτήσεις. Οι κριτές κρατούν χρόνο και
+      σημειώνουν στη ρουμπρίκα.
+    </p>
+
+    <h3>Χρονόμετρο για ομιλητές &amp; μάρτυρες</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="2">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+      <label for="speaker-select" class="muted">Ποιος μιλά τώρα:</label>
+      <select id="speaker-select">
+        <option value="Κατηγορία">Κατηγορία</option>
+        <option value="Υπεράσπιση">Υπεράσπιση</option>
+        <option value="Μάρτυρας">Μάρτυρας</option>
+      </select>
+    </div>
+
+    <div class="timer-display" id="timer-display">
+      <span id="display-min">02</span>:<span id="display-sec">00</span>
+    </div>
+    <p class="muted" id="current-speaker">Τώρα μιλά: Κατηγορία</p>
+
+    <div class="btn-row no-print">
+      <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+      <button class="small secondary" type="button" onclick="resetTimer()">⏹ Στοπ / Επαναφορά</button>
+    </div>
+
+    <h3>Ρουμπρίκα κριτών – Πώς κρίνουμε τη δίκη;</h3>
+    <p class="muted">
+      Οι κριτές βαθμολογούν από <strong>1 έως 4</strong> κάθε πλευρά σε κάθε κριτήριο
+      (1 = χρειάζεται πολλή βελτίωση, 4 = πολύ καλό). Δεν βαθμολογούμε αν
+      «συμφωνούμε», αλλά πόσο καλά τεκμηριώνεται η θέση.
+    </p>
+
+    <div class="rubric-block">
+      <div class="rubric-title-row">
+        <div class="rubric-title-main">
+          <strong>Κριτήρια για την Ομάδα Κατηγορίας &amp; Υπεράσπισης</strong>
+          <div class="rubric-subtitle">
+            Παρατηρούμε καθαρότητα, χρήση κειμένου, δομή λόγου και σεβασμό στην αίθουσα.
+          </div>
+        </div>
+        <div class="rubric-badge">Κλίμακα: 1–4 ανά κριτήριο</div>
+      </div>
+
+      <div class="rubric-table">
+        <div class="rubric-row header">
+          <div>Κριτήριο</div>
+          <div class="rubric-col-label">Κατηγορία (1–4)</div>
+          <div class="rubric-col-label">Υπεράσπιση (1–4)</div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Διατύπωση θέσης (καθαρό κατηγορητήριο / καθαρή υπεράσπιση)</div>
+          <div><input type="number" min="1" max="4" id="rubric-pros-1"></div>
+          <div><input type="number" min="1" max="4" id="rubric-def-1"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Χρήση στοιχείων &amp; μαρτύρων από την Ιλιάδα</div>
+          <div><input type="number" min="1" max="4" id="rubric-pros-2"></div>
+          <div><input type="number" min="1" max="4" id="rubric-def-2"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Οργάνωση λόγου (εισαγωγή, επιχείρημα, κλείσιμο)</div>
+          <div><input type="number" min="1" max="4" id="rubric-pros-3"></div>
+          <div><input type="number" min="1" max="4" id="rubric-def-3"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Σεβασμός, τήρηση ρόλων &amp; ήρεμος τόνος</div>
+          <div><input type="number" min="1" max="4" id="rubric-pros-4"></div>
+          <div><input type="number" min="1" max="4" id="rubric-def-4"></div>
+        </div>
+      </div>
+
+      <div class="rubric-buttons-row no-print">
+        <button class="small" type="button" onclick="calculateTrialScores()">📏 Υπολογισμός βαθμολογίας δίκης</button>
+        <button class="small secondary" type="button" onclick="printTrialRubric()">🖨️ Αποθήκευση / Εκτύπωση ρουμπρίκας &amp; ετυμηγορίας σε καθαρό PDF</button>
+      </div>
+
+      <div id="trial-results" class="trial-results-text"></div>
+
+      <div class="trial-progress">
+        <div class="trial-track">
+          <div class="trial-fill" id="trial-progress-fill"></div>
+        </div>
+        <div class="trial-progress-label" id="trial-progress-label"></div>
+      </div>
+    </div>
+
+    <h3>Σημειώσεις κριτών</h3>
+    <textarea id="judges-notes-trial" placeholder="Τι έκανε καλά κάθε πλευρά; Ποια επιχειρήματα ήταν πιο πειστικά; Τι θα μπορούσε να βελτιωθεί;"></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Ετυμηγορία -->
+  <section class="card step">
+    <h2>Βήμα 6: Ετυμηγορία δικαστηρίου &amp; αναστοχασμός</h2>
+    <p>
+      Στο τέλος της δίκης οι κριτές / ένορκοι ψηφίζουν και διαμορφώνουν την
+      ετυμηγορία. Η ετυμηγορία μπορεί να είναι «ένοχος», «μη ένοχος» ή «ένοχος
+      με ελαφρυντικά».
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Ψήφοι: Ένοχος</strong>
+        <input type="number" id="verdict-guilty" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Ψήφοι: Μη ένοχος</strong>
+        <input type="number" id="verdict-not-guilty" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Ψήφοι: Ένοχος με ελαφρυντικά</strong>
+        <input type="number" id="verdict-mitigating" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculateVerdict()">Υπολογισμός συνολικής εικόνας</button>
+
+    <div id="verdict-summary" class="trial-results-text"></div>
+
+    <h3>Αιτιολογημένη απόφαση</h3>
+    <p class="muted">
+      Εδώ οι κριτές/ένορκοι γράφουν 5–7 προτάσεις που εξηγούν την απόφαση.
+      Μπορεί να είναι σε απλή γλώσσα, αλλά να στηρίζεται σε όσα ακούστηκαν.
+    </p>
+    <textarea id="verdict-notes" placeholder="Π.χ. Το δικαστήριο θεωρεί ότι ο Αχιλλέας είναι..., γιατί..., λαμβάνοντας υπόψη ότι..."></textarea>
+
+    <div class="highlight-box">
+      <strong>Μικρός αναστοχασμός για όλους/όλες:</strong>
+      <ul>
+        <li>Τι καινούριο κατάλαβες για τον χαρακτήρα του Αχιλλέα μέσα από τη δίκη;</li>
+        <li>Αν ζούσες στην εποχή του, θα τον θαύμαζες ή θα τον φοβόσουν περισσότερο; Γιατί;</li>
+        <li>Υπάρχουν ανάλογες συγκρούσεις σήμερα (τιμή vs ευθύνη απέναντι στους άλλους);</li>
+      </ul>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <button class="small secondary" type="button" onclick="printTrialRubric()">🖨️ Εκτύπωση ρουμπρίκας &amp; ετυμηγορίας</button>
+        <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="print-summary"></div>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // Πλοήγηση βημάτων
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentStep = 0;
+
+  function buildStepDots() {
+    if (!stepIndicator) return;
+    stepIndicator.innerHTML = '';
+    steps.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'step-dot' + (idx === 0 ? ' active' : '');
+      stepIndicator.appendChild(dot);
+    });
+  }
+
+  function updateStepDots() {
+    const dots = stepIndicator.querySelectorAll('.step-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentStep);
+    });
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    steps.forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+    });
+    currentStep = index;
+    updateStepDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToStep(index) {
+    showStep(index);
+  }
+
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) showStep(currentStep + 1);
+    });
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep > 0) showStep(currentStep - 1);
+    });
+  });
+
+  buildStepDots();
+  showStep(0);
+
+  // Χρονόμετρο
+  let timerInterval = null;
+  let remainingSeconds = 0;
+
+  function updateTimerDisplay() {
+    const min = Math.floor(remainingSeconds / 60);
+    const sec = remainingSeconds % 60;
+    const minSpan = document.getElementById('display-min');
+    const secSpan = document.getElementById('display-sec');
+    if (!minSpan || !secSpan) return;
+    minSpan.textContent = String(min).padStart(2, '0');
+    secSpan.textContent = String(sec).padStart(2, '0');
+  }
+
+  function startTimer() {
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+
+    if (remainingSeconds <= 0) {
+      alert('Βάλτε τουλάχιστον μερικά δευτερόλεπτα στο χρονόμετρο.');
+      return;
+    }
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      if (remainingSeconds <= 0) {
+        remainingSeconds = 0;
+        updateTimerDisplay();
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert('Τέλος χρόνου για τον/την ομιλητή/τρια!');
+        return;
+      }
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  function resetTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+    updateTimerDisplay();
+  }
+
+  const speakerSelect = document.getElementById('speaker-select');
+  if (speakerSelect) {
+    speakerSelect.addEventListener('change', (e) => {
+      const current = document.getElementById('current-speaker');
+      if (current) {
+        current.textContent = 'Τώρα μιλά: ' + e.target.value;
+      }
+    });
+  }
+
+  // Τράπεζα φράσεων – τελευταίο ενεργό textarea
+  let lastFocusedTextarea = null;
+
+  document.addEventListener('focusin', (e) => {
+    if (e.target && e.target.tagName === 'TEXTAREA') {
+      lastFocusedTextarea = e.target;
+    }
+  });
+
+  function insertPhrase(text) {
+    if (!lastFocusedTextarea) {
+      alert('Κάνε πρώτα κλικ σε ένα πλαίσιο κειμένου και μετά διάλεξε φράση.');
+      return;
+    }
+    const textarea = lastFocusedTextarea;
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const before = textarea.value.substring(0, start);
+    const after = textarea.value.substring(end);
+    textarea.value = before + text + after;
+    const newPos = start + text.length;
+    textarea.selectionStart = textarea.selectionEnd = newPos;
+    textarea.focus();
+  }
+
+  // Προσθήκη επιχειρημάτων
+  function addArgument(side) {
+    const list = document.querySelector('.argument-list[data-side="' + side + '"]');
+    if (!list) return;
+    const count = list.querySelectorAll('.argument-item').length;
+    const item = document.createElement('div');
+    item.className = 'argument-item';
+
+    const label = document.createElement('label');
+    label.className = 'small-label';
+    label.textContent = 'Επιχείρημα ' + (count + 1) + ':';
+
+    const textarea = document.createElement('textarea');
+    textarea.placeholder = 'Σύντομη φράση-επιχείρημα…';
+
+    item.appendChild(label);
+    item.appendChild(textarea);
+    list.appendChild(item);
+    textarea.focus();
+  }
+
+  // Συλλογή δεδομένων υπόθεσης
+  function collectCaseData() {
+    const indictmentText = (document.getElementById('indictment-text')?.value || '').trim();
+    const defenseStrategy = (document.getElementById('defense-strategy')?.value || '').trim();
+
+    const witnesses = [];
+    document.querySelectorAll('.witness-card').forEach((card, idx) => {
+      const title = card.querySelector('h3')?.textContent || ('Μάρτυρας ' + (idx + 1));
+      const side = (card.querySelector('.witness-side')?.value || '').trim();
+      const evidence = (card.querySelector('.witness-evidence')?.value || '').trim();
+      const comment = (card.querySelector('.witness-comment')?.value || '').trim();
+      if (side || evidence || comment) {
+        witnesses.push({ title, side, evidence, comment });
+      }
+    });
+
+    const prosArgs = Array.from(
+      document.querySelectorAll('.argument-list[data-side="prosecution"] textarea')
+    ).map(t => t.value.trim()).filter(t => t.length > 0);
+
+    const defArgs = Array.from(
+      document.querySelectorAll('.argument-list[data-side="defense"] textarea')
+    ).map(t => t.value.trim()).filter(t => t.length > 0);
+
+    return { indictmentText, defenseStrategy, witnesses, prosArgs, defArgs };
+  }
+
+  // Εκτύπωση σημειώσεων δίκης (καθαρό PDF)
+  function printCaseNotes() {
+    const container = document.getElementById('print-summary');
+    if (!container) {
+      alert('Δεν βρέθηκε το στοιχείο print-summary.');
+      return;
+    }
+
+    const data = collectCaseData();
+    let html = '<h1>Η Δίκη του Αχιλλέα – Σημειώσεις υπόθεσης</h1>';
+
+    html += '<h2>Κατηγορητήριο</h2>';
+    if (data.indictmentText) {
+      html += '<p>' + data.indictmentText.replace(/\n/g, '<br>') + '</p>';
+    } else {
+      html += '<p>(Δεν έχουν καταγραφεί ακόμη στοιχεία στο κατηγορητήριο.)</p>';
+    }
+
+    html += '<h2>Βασική γραμμή υπεράσπισης</h2>';
+    if (data.defenseStrategy) {
+      html += '<p>' + data.defenseStrategy.replace(/\n/g, '<br>') + '</p>';
+    } else {
+      html += '<p>(Δεν έχουν καταγραφεί ακόμη στοιχεία για την υπεράσπιση.)</p>';
+    }
+
+    html += '<h2>Μάρτυρες και αποσπάσματα από την Ιλιάδα</h2>';
+    if (!data.witnesses.length) {
+      html += '<p>(Δεν έχουν καταγραφεί ακόμη μάρτυρες.)</p>';
+    } else {
+      html += '<ol>';
+      data.witnesses.forEach(w => {
+        html += '<li><strong>' + w.title + '</strong>';
+        if (w.side) {
+          html += ' – Πλευρά: <em>' + w.side + '</em>';
+        }
+        html += '<br>';
+        if (w.evidence) {
+          html += '<strong>Απόσπασμα / γεγονός:</strong> ' +
+                  w.evidence.replace(/\n/g, '<br>') + '<br>';
+        }
+        if (w.comment) {
+          html += '<strong>Τι δείχνει για τον Αχιλλέα:</strong> ' +
+                  w.comment.replace(/\n/g, '<br>') + '<br>';
+        }
+        html += '</li>';
+      });
+      html += '</ol>';
+    }
+
+    html += '<h2>Κύρια επιχειρήματα Κατηγορίας</h2>';
+    if (data.prosArgs && data.prosArgs.length) {
+      html += '<ul>';
+      data.prosArgs.forEach(a => {
+        html += '<li>' + a.replace(/\n/g, '<br>') + '</li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p>(Δεν έχουν γραφτεί ακόμη επιχειρήματα Κατηγορίας.)</p>';
+    }
+
+    html += '<h2>Κύρια επιχειρήματα Υπεράσπισης</h2>';
+    if (data.defArgs && data.defArgs.length) {
+      html += '<ul>';
+      data.defArgs.forEach(a => {
+        html += '<li>' + a.replace(/\n/g, '<br>') + '</li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p>(Δεν έχουν γραφτεί ακόμη επιχειρήματα Υπεράσπισης.)</p>';
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // Ρουμπρίκα – συγκέντρωση
+  function gatherTrialStats() {
+    const criteriaTexts = [
+      'Διατύπωση θέσης',
+      'Χρήση στοιχείων & μαρτύρων',
+      'Οργάνωση λόγου',
+      'Σεβασμός & τήρηση ρόλων'
+    ];
+
+    let totalPros = 0;
+    let totalDef = 0;
+    let any = false;
+    const perCriterion = [];
+
+    for (let i = 1; i <= 4; i++) {
+      const p = parseInt(document.getElementById('rubric-pros-' + i)?.value) || 0;
+      const d = parseInt(document.getElementById('rubric-def-' + i)?.value) || 0;
+
+      if (p > 0 || d > 0) any = true;
+
+      totalPros += p;
+      totalDef += d;
+
+      perCriterion.push({
+        label: criteriaTexts[i - 1],
+        pros: p,
+        def: d
+      });
+    }
+
+    return { any, totalPros, totalDef, perCriterion };
+  }
+
+  // Υπολογισμός βαθμολογίας δίκης
+  function calculateTrialScores() {
+    const stats = gatherTrialStats();
+    const resEl = document.getElementById('trial-results');
+    const fillEl = document.getElementById('trial-progress-fill');
+    const labelEl = document.getElementById('trial-progress-label');
+
+    if (!resEl || !fillEl || !labelEl) return;
+
+    if (!stats.any) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί βαθμολογίες για τη δίκη.';
+      fillEl.style.width = '0%';
+      labelEl.textContent = '';
+      return;
+    }
+
+    const maxPerSide = 4 * 4;
+    const percentPros = Math.round((stats.totalPros / maxPerSide) * 100);
+    const percentDef = Math.round((stats.totalDef / maxPerSide) * 100);
+
+    let leadText = '';
+    if (percentPros > percentDef) {
+      leadText = 'Προβάδισμα έχει η Ομάδα Κατηγορίας.';
+    } else if (percentDef > percentPros) {
+      leadText = 'Προβάδισμα έχει η Ομάδα Υπεράσπισης.';
+    } else {
+      leadText = 'Ισοπαλία ανάμεσα στις δύο πλευρές.';
+    }
+
+    resEl.innerHTML =
+      'Σύνολο βαθμών Κατηγορίας: <strong>' + stats.totalPros + '</strong> / ' + maxPerSide +
+      ' (' + percentPros + '%).<br>' +
+      'Σύνολο βαθμών Υπεράσπισης: <strong>' + stats.totalDef + '</strong> / ' + maxPerSide +
+      ' (' + percentDef + '%).<br>' +
+      '<em>' + leadText + '</em>';
+
+    const maxPercent = Math.max(percentPros, percentDef, 0);
+    fillEl.style.width = maxPercent + '%';
+
+    labelEl.textContent =
+      'Κατηγορία: ' + percentPros + '% – Υπεράσπιση: ' + percentDef + '%.';
+  }
+
+  // Υπολογισμός ετυμηγορίας (στην οθόνη)
+  function calculateVerdict() {
+    const g = parseInt(document.getElementById('verdict-guilty')?.value) || 0;
+    const n = parseInt(document.getElementById('verdict-not-guilty')?.value) || 0;
+    const m = parseInt(document.getElementById('verdict-mitigating')?.value) || 0;
+    const total = g + n + m;
+    const el = document.getElementById('verdict-summary');
+
+    if (!el) return;
+
+    if (!total) {
+      el.textContent = 'Δεν έχουν καταγραφεί ακόμη ψήφοι για την ετυμηγορία.';
+      return;
+    }
+
+    function pct(x) {
+      return Math.round((x / total) * 100);
+    }
+
+    let mainVerdict = '';
+    if (g > n && g > m) mainVerdict = 'Η γενική εικόνα γέρνει προς: Ένοχος.';
+    else if (n > g && n > m) mainVerdict = 'Η γενική εικόνα γέρνει προς: Μη ένοχος.';
+    else if (m > g && m > n) mainVerdict = 'Η γενική εικόνα γέρνει προς: Ένοχος με ελαφρυντικά.';
+    else mainVerdict = 'Οι ψήφοι είναι αρκετά μοιρασμένοι· χρειάζεται καλή αιτιολόγηση στην απόφαση.';
+
+    el.innerHTML =
+      'Σύνολο κριτών / ενόρκων: <strong>' + total + '</strong>.<br>' +
+      'Ένοχος: <strong>' + g + '</strong> (' + pct(g) + '%), ' +
+      'Μη ένοχος: <strong>' + n + '</strong> (' + pct(n) + '%), ' +
+      'Ένοχος με ελαφρυντικά: <strong>' + m + '</strong> (' + pct(m) + '%).<br>' +
+      '<em>' + mainVerdict + '</em>';
+  }
+
+  // Εκτύπωση ρουμπρίκας + ετυμηγορίας (καθαρό PDF)
+  function printTrialRubric() {
+    const container = document.getElementById('print-summary');
+    if (!container) {
+      alert('Δεν βρέθηκε το στοιχείο print-summary.');
+      return;
+    }
+
+    const stats = gatherTrialStats();
+    const maxPerSide = 4 * 4;
+
+    let html = '<h1>Η Δίκη του Αχιλλέα – Ρουμπρίκα κριτών &amp; ετυμηγορία</h1>';
+
+    if (!stats.any) {
+      html += '<p>Δεν έχουν καταγραφεί ακόμη βαθμολογίες για τη δίκη.</p>';
+    } else {
+      let winner;
+      if (stats.totalPros > stats.totalDef) winner = 'Ομάδα Κατηγορίας';
+      else if (stats.totalDef > stats.totalPros) winner = 'Ομάδα Υπεράσπισης';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Συνολική εικόνα ρουμπρίκας</h2>';
+      html += '<p>Συνολική βαθμολογία Κατηγορίας: <strong>' +
+              stats.totalPros + '</strong> / ' + maxPerSide + '.<br>';
+      html += 'Συνολική βαθμολογία Υπεράσπισης: <strong>' +
+              stats.totalDef + '</strong> / ' + maxPerSide + '.<br>';
+      html += 'Με βάση τη ρουμπρίκα, καλύτερη συνολική επίδοση είχε: <strong>' + winner + '</strong>.</p>';
+
+      const totalAll = stats.totalPros + stats.totalDef;
+      if (totalAll > 0) {
+        const percentPros = (stats.totalPros / totalAll) * 100;
+        const percentDef = 100 - percentPros;
+        html += '<p>Ποσοστό επί του συνόλου βαθμών: Κατηγορία ' +
+                percentPros.toFixed(1) + '% – Υπεράσπιση ' +
+                percentDef.toFixed(1) + '%.</p>';
+      }
+
+      const anyCriterion = stats.perCriterion?.some(c => c.pros || c.def);
+      if (anyCriterion) {
+        html += '<h2>Αναλυτικά ανά κριτήριο</h2><ol>';
+        stats.perCriterion.forEach(c => {
+          if (!c.pros && !c.def) return;
+          html += '<li><strong>' + c.label + '</strong><br>' +
+                  'Κατηγορία: ' + (c.pros || '—') + ' / 4 &nbsp;–&nbsp; ' +
+                  'Υπεράσπιση: ' + (c.def || '—') + ' / 4</li>';
+        });
+        html += '</ol>';
+      }
+    }
+
+    const g = parseInt(document.getElementById('verdict-guilty')?.value) || 0;
+    const n = parseInt(document.getElementById('verdict-not-guilty')?.value) || 0;
+    const m = parseInt(document.getElementById('verdict-mitigating')?.value) || 0;
+    const total = g + n + m;
+
+    html += '<h2>Ετυμηγορία κριτών / ενόρκων</h2>';
+    if (!total) {
+      html += '<p>Δεν έχουν καταγραφεί ακόμη ψήφοι για την ετυμηγορία.</p>';
+    } else {
+      const pct = (x) => (x / total * 100).toFixed(1);
+      let mainVerdict = '';
+      if (g > n && g > m) mainVerdict = 'Κυρίαρχη τάση: Ένοχος.';
+      else if (n > g && n > m) mainVerdict = 'Κυρίαρχη τάση: Μη ένοχος.';
+      else if (m > g && m > n) mainVerdict = 'Κυρίαρχη τάση: Ένοχος με ελαφρυντικά.';
+      else mainVerdict = 'Οι ψήφοι είναι μοιρασμένοι· απαιτείται λεπτομερής αιτιολόγηση.';
+
+      html += '<p>Σύνολο κριτών / ενόρκων: <strong>' + total + '</strong>.<br>' +
+              'Ένοχος: <strong>' + g + '</strong> (' + pct(g) + '%), ' +
+              'Μη ένοχος: <strong>' + n + '</strong> (' + pct(n) + '%), ' +
+              'Ένοχος με ελαφρυντικά: <strong>' + m + '</strong> (' + pct(m) + '%).<br>' +
+              '<em>' + mainVerdict + '</em></p>';
+    }
+
+    const verdictNotes = (document.getElementById('verdict-notes')?.value || '').trim();
+    if (verdictNotes) {
+      html += '<h3>Αιτιολογημένη απόφαση</h3>';
+      html += '<p>' + verdictNotes.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    const judgesNotes = (document.getElementById('judges-notes-trial')?.value || '').trim();
+    if (judgesNotes) {
+      html += '<h3>Γενικές παρατηρήσεις κριτών</h3>';
+      html += '<p>' + judgesNotes.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+</script>
+</body>
+</html>
